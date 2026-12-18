@@ -1,0 +1,366 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+
+:root {
+  color-scheme: light;
+  --bg: #f5f3ee;
+  --surface: #ffffff;
+  --surface-muted: #edeae2;
+  --surface-elevated: #faf8f4;
+  --glass: rgba(255, 255, 255, 0.78);
+  --glass-border: rgba(24, 24, 27, 0.08);
+  --ink: #18181b;
+  --ink-muted: #66635b;
+  --border: rgba(24, 24, 27, 0.1);
+  --border-strong: rgba(24, 24, 27, 0.18);
+  --accent: #e04f33;
+  --accent-hover: #c94025;
+  --accent-soft: rgba(224, 79, 51, 0.11);
+  --sage: #1f8a5b;
+  --sage-soft: rgba(31, 138, 91, 0.11);
+  --amber: #c97a16;
+  --amber-soft: rgba(201, 122, 22, 0.12);
+  --danger: #dc2626;
+  --danger-soft: rgba(220, 38, 38, 0.11);
+  --shadow-card:
+    0 1px 2px rgba(24, 24, 27, 0.03),
+    0 6px 20px -8px rgba(24, 24, 27, 0.07),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  --shadow-card-hover:
+    0 2px 4px rgba(24, 24, 27, 0.04),
+    0 14px 30px -10px rgba(24, 24, 27, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --shadow-float:
+    0 20px 50px -14px rgba(24, 24, 27, 0.18),
+    0 4px 14px rgba(24, 24, 27, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --ease-apple: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.dark {
+  color-scheme: dark;
+  --bg: #0f0f12;
+  --surface: #18181d;
+  --surface-muted: #23232a;
+  --surface-elevated: #1e1e24;
+  --glass: rgba(24, 24, 29, 0.78);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --ink: #f4f2ed;
+  --ink-muted: #9e9b93;
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --accent: #f06449;
+  --accent-hover: #ff795f;
+  --accent-soft: rgba(240, 100, 73, 0.16);
+  --sage: #34b77c;
+  --sage-soft: rgba(52, 183, 124, 0.16);
+  --amber: #f59e0b;
+  --amber-soft: rgba(245, 158, 11, 0.16);
+  --danger: #ef4444;
+  --danger-soft: rgba(239, 68, 68, 0.16);
+  --shadow-card:
+    0 1px 2px rgba(0, 0, 0, 0.35),
+    0 10px 26px -12px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  --shadow-card-hover:
+    0 4px 10px rgba(0, 0, 0, 0.4),
+    0 16px 36px -12px rgba(0, 0, 0, 0.68),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --shadow-float:
+    0 24px 60px -12px rgba(0, 0, 0, 0.75),
+    0 4px 16px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Plus Jakarta Sans", "Inter", "Segoe UI", Roboto, sans-serif;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+.font-editorial {
+  font-family: "New York", "Instrument Serif", "Fraunces", Georgia, "Times New Roman", serif;
+  letter-spacing: -0.02em;
+}
+
+.font-mono-num {
+  font-family: "SF Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Frosted Apple-style translucent chrome */
+.apple-glass {
+  background-color: var(--glass);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+}
+
+/* Tactile Apple-style interactive surfaces */
+.apple-press {
+  transition:
+    transform 180ms var(--ease-apple),
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 220ms var(--ease-apple),
+    opacity 180ms ease,
+    color 180ms ease;
+}
+
+.apple-press:active:not(:disabled) {
+  transform: scale(0.975);
+}
+
+.apple-card {
+  transition:
+    transform 260ms var(--ease-apple),
+    box-shadow 260ms var(--ease-apple),
+    border-color 220ms ease;
+}
+
+.apple-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+/* Crisp Focus Rings */
+@layer base {
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible,
+  a:focus-visible {
+    outline: 2px solid color-mix(in srgb, var(--accent) 65%, transparent);
+    outline-offset: 2px;
+  }
+}
+
+.no-focus-ring:focus-visible {
+  outline: none !important;
+}
+
+/* Smooth Range Slider (macOS Control Center feel) */
+input[type="range"].apple-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--surface-muted);
+  cursor: pointer;
+}
+
+input[type="range"].apple-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 0.5px solid rgba(0, 0, 0, 0.14);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22), 0 0 1px rgba(0, 0, 0, 0.1);
+  transition: transform 160ms var(--ease-apple);
+}
+
+input[type="range"].apple-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+}
+
+input[type="range"].apple-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 0.5px solid rgba(0, 0, 0, 0.14);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
+}
+
+/* Motion Keyframes */
+@keyframes appleViewEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.994);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes appleModalIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.965);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes appleBackdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes appleCardSlide {
+  from {
+    opacity: 0;
+    transform: translateX(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes appleShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  45% { transform: translateX(6px); }
+  70% { transform: translateX(-4px); }
+  85% { transform: translateX(3px); }
+}
+
+@keyframes appleToastIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-apple-view {
+  animation: appleViewEnter 300ms var(--ease-apple) both;
+}
+
+.animate-apple-modal {
+  animation: appleModalIn 240ms var(--ease-apple) both;
+}
+
+.animate-apple-backdrop {
+  animation: appleBackdropIn 200ms ease-out both;
+}
+
+.animate-apple-card {
+  animation: appleCardSlide 260ms var(--ease-spring) both;
+}
+
+.animate-apple-shake {
+  animation: appleShake 360ms var(--ease-apple) both;
+}
+
+.animate-apple-toast {
+  animation: appleToastIn 260ms var(--ease-apple) both;
+}
+
+/* 3D Flashcard Flip */
+.perspective-1200 {
+  perspective: 1600px;
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.flip-card-inner.is-flipped {
+  transform: rotateX(180deg);
+}
+
+.flip-card-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flip-card-back {
+  transform: rotateX(180deg);
+}
+
+.flip-card-inner.is-flipped .flip-card-front {
+  pointer-events: none;
+}
+
+.flip-card-inner:not(.is-flipped) .flip-card-back {
+  pointer-events: none;
+}
+
+/* Ruled index card subtle lines */
+.index-card-lines {
+  background-image: linear-gradient(to bottom, transparent 31px, var(--border) 32px);
+  background-size: 100% 32px;
+  opacity: 0.35;
+}
+
+/* Subtle custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--ink-muted) 28%, transparent);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--ink-muted) 45%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-apple-view,
+  .animate-apple-modal,
+  .animate-apple-backdrop,
+  .animate-apple-card,
+  .animate-apple-shake,
+  .animate-apple-toast {
+    animation: none !important;
+  }
+  .flip-card-inner,
+  .apple-press,
+  .apple-card {
+    transition: none !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+}
